@@ -2,6 +2,20 @@
 
 Reading-order text from positioned PDF words: recursive XY-cut for columns, three-column-plus aligned regions as tables, hyphen joins, input shaped like pdfplumber words.
 
+This package does not open PDF files: it needs words that already carry coordinates, extracted by another library. With [pdfplumber](https://github.com/jsvine/pdfplumber) (not a dependency, and this combination is not tested here):
+
+```python
+import pdfplumber
+from pdf_layout_extract import extract_page, to_text, words_from_dicts
+
+with pdfplumber.open("file.pdf") as pdf:
+    layouts = [
+        extract_page(words_from_dicts(page.extract_words()), page_width=page.width)
+        for page in pdf.pages
+    ]
+print(to_text(layouts))
+```
+
 ## Problem
 
 Plain PDF text extraction interleaves the lines of two columns, flattens tables into word soup, and breaks hyphenated words, which ruins downstream text processing. This library calculates reading order deterministically from positioned words, separate from the PDF parsing itself.

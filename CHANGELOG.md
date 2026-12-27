@@ -7,6 +7,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- README states up front that PDF files are not read and shows how to feed words from pdfplumber.
+
 ### Added
 
 - Add recursive XY-cut layout extraction, table detection, hyphenation healing, and CLI.
