@@ -2,7 +2,7 @@
 
 Reading-order text from positioned PDF words: recursive XY-cut for columns, three-column-plus aligned regions as tables, hyphen joins, input shaped like pdfplumber words.
 
-This package does not open PDF files: it needs words that already carry coordinates, extracted by another library. With [pdfplumber](https://github.com/jsvine/pdfplumber) (not a dependency, and this combination is not tested here):
+This package does not open PDF files: it needs words that already carry coordinates, extracted by another library. With [pdfplumber](https://github.com/jsvine/pdfplumber) (not a dependency; this example is not part of the test suite):
 
 ```python
 import pdfplumber
